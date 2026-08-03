@@ -1,80 +1,108 @@
-# 🚀 Node.js Deployment using GitHub Actions & Docker
+<div align="center">
+
+# 🚀 Node.js CI/CD Deployment
+### *Deploying a Node.js Application to an Ubuntu Server using GitHub Actions, Docker & SSH*
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Node.js-Deployment-7C3AED?style=for-the-badge&labelColor=FFFFFF&color=7C3AED" />
-  <img src="https://img.shields.io/badge/GitHub-Actions-FFFFFF?style=for-the-badge&logo=githubactions&logoColor=7C3AED&color=7C3AED" />
-  <img src="https://img.shields.io/badge/Docker-FFFFFF?style=for-the-badge&logo=docker&logoColor=7C3AED&color=7C3AED" />
-  <img src="https://img.shields.io/badge/Ubuntu-FFFFFF?style=for-the-badge&logo=ubuntu&logoColor=7C3AED&color=7C3AED" />
+
+<img src="https://img.shields.io/badge/Node.js-Deployment-DDD6FE?style=for-the-badge&labelColor=FFFFFF&color=DDD6FE&logo=node.js&logoColor=6D28D9"/>
+
+<img src="https://img.shields.io/badge/GitHub-Actions-DDD6FE?style=for-the-badge&labelColor=FFFFFF&color=DDD6FE&logo=githubactions&logoColor=6D28D9"/>
+
+<img src="https://img.shields.io/badge/Docker-DDD6FE?style=for-the-badge&labelColor=FFFFFF&color=DDD6FE&logo=docker&logoColor=6D28D9"/>
+
+<img src="https://img.shields.io/badge/Ubuntu-DDD6FE?style=for-the-badge&labelColor=FFFFFF&color=DDD6FE&logo=ubuntu&logoColor=6D28D9"/>
+
+<img src="https://img.shields.io/badge/License-MIT-DDD6FE?style=for-the-badge&labelColor=FFFFFF&color=DDD6FE"/>
+
 </p>
 
-<p align="center">
-Automatic deployment of a <strong>Node.js</strong> application to an <strong>Ubuntu Server</strong> using <strong>GitHub Actions</strong>, <strong>SSH</strong>, and <strong>Docker Compose</strong>.
-</p>
+### 💜 Fully Automated CI/CD Pipeline with GitHub Actions
 
 ---
 
-# 📖 Table of Contents
+</div>
 
-- Features
-- Architecture
-- Deployment Flow
-- Prerequisites
-- Project Structure
-- Server Setup
-- GitHub Secrets
-- GitHub Workflow
-- Docker Commands
-- Troubleshooting
-- License
+# 📖 About
+
+This repository demonstrates a complete **CI/CD pipeline** for deploying a **Node.js** application to an **Ubuntu Server** using **GitHub Actions**, **Docker Compose**, and **SSH**.
+
+Every push to the **master** branch automatically:
+
+- 📥 Pulls the latest code
+- 🐳 Rebuilds Docker containers
+- 🚀 Deploys the latest version
+- 🧹 Removes unused Docker images
 
 ---
 
 # ✨ Features
 
-- 🚀 Automatic deployment on every push to `master`
-- 🔐 Secure SSH authentication
-- 🐳 Docker Compose deployment
-- ♻️ Automatic container rebuild
-- 🧹 Docker image cleanup
-- ⚡ Fast CI/CD pipeline
-- 🖥️ Ubuntu Server hosting
+- 🚀 Automatic Deployment
+- 🐳 Docker Compose
+- 🔐 Secure SSH Authentication
+- ⚡ GitHub Actions CI/CD
+- 📦 Automatic Image Rebuild
+- ♻️ Container Restart
+- 🧹 Docker Cleanup
+- 🖥 Ubuntu Server Hosting
 
 ---
 
-# 🏗️ Architecture
+# 🏗 Architecture
 
 ```mermaid
 %%{init:{
 "theme":"base",
 "themeVariables":{
-"primaryColor":"#7C3AED",
-"primaryTextColor":"#FFFFFF",
-"primaryBorderColor":"#7C3AED",
-"lineColor":"#7C3AED",
-"secondaryColor":"#FFFFFF",
-"tertiaryColor":"#F5F3FF",
-"background":"#FFFFFF"
+"background":"#FFFFFF",
+"primaryColor":"#DDD6FE",
+"secondaryColor":"#F5F3FF",
+"tertiaryColor":"#F8F7FF",
+"primaryBorderColor":"#C4B5FD",
+"lineColor":"#C4B5FD",
+"textColor":"#6D28D9",
+"primaryTextColor":"#6D28D9",
+"clusterBkg":"#FFFFFF",
+"clusterBorder":"#DDD6FE"
 }}}%%
 
 flowchart LR
 
-A[👨‍💻 Developer]
---> B[GitHub Repository]
+A["👨‍💻 Developer"]
 
-B --> C[GitHub Actions]
+-->
 
-C -->|SSH| D[Ubuntu Server]
+B["📁 GitHub Repository"]
 
-D --> E[Git Pull]
+-->
 
-E --> F[Docker Compose Build]
+C["⚡ GitHub Actions"]
 
-F --> G[🚀 Running Application]
+-->
+
+D["🔐 SSH"]
+
+-->
+
+E["🖥 Ubuntu Server"]
+
+-->
+
+F["📥 Git Pull"]
+
+-->
+
+G["🐳 Docker Compose"]
+
+-->
+
+H["🚀 Live Application"]
 ```
 
 ---
 
-# 🔄 Deployment Workflow
+# 🔄 Deployment Flow
 
 ```mermaid
 sequenceDiagram
@@ -97,7 +125,7 @@ Ubuntu->>Docker: docker compose down
 
 Ubuntu->>Docker: docker compose up -d --build
 
-Docker-->>Ubuntu: Application Running
+Docker-->>Ubuntu: Application Running 🚀
 ```
 
 ---
@@ -115,8 +143,8 @@ project
 ├── docker-compose.yml
 ├── package.json
 ├── package-lock.json
-├── src
-├── public
+├── src/
+├── public/
 └── README.md
 ```
 
@@ -124,56 +152,60 @@ project
 
 # 🛠 Prerequisites
 
-Install the following on the Ubuntu server:
+Install these packages on Ubuntu.
 
-- Git
-- Docker
-- Docker Compose Plugin
-- OpenSSH Server
-
-Verify installation
+## Install Git
 
 ```bash
-git --version
+sudo apt update
+sudo apt install git -y
+```
+
+## Install Docker
+
+```bash
+sudo apt install docker.io -y
+```
+
+Enable Docker
+
+```bash
+sudo systemctl enable docker
+
+sudo systemctl start docker
+```
+
+Install Docker Compose
+
+```bash
+sudo apt install docker-compose-plugin -y
+```
+
+Verify
+
+```bash
 docker --version
+
 docker compose version
 ```
 
 ---
 
-# 🖥 Server Setup
-
-Clone the project
+# 📥 Clone Repository
 
 ```bash
 mkdir -p /home/kali/gitlearn
 
 cd /home/kali/gitlearn
 
-git clone https://github.com/<username>/<repository>.git .
-```
-
-Install Docker
-
-```bash
-sudo apt update
-
-sudo apt install docker.io docker-compose-plugin -y
-```
-
-Allow Docker without sudo
-
-```bash
-sudo usermod -aG docker $USER
-
-newgrp docker
+git clone https://github.com/USERNAME/REPOSITORY.git .
 ```
 
 ---
 
 # 🔑 GitHub Secrets
 
-Go to
+Open
 
 ```
 Repository
@@ -191,18 +223,18 @@ Secrets and Variables
 Actions
 ```
 
-Create these secrets
+Create
 
 | Secret | Description |
 |----------|-------------|
-| SSH_HOST | Ubuntu Server IP Address |
+| SSH_HOST | Ubuntu Server IP |
 | SSH_USERNAME | Ubuntu Username |
 | SSH_KEY | Private SSH Key |
 
 Example
 
 ```
-SSH_HOST=192.168.1.10
+SSH_HOST=192.168.1.100
 
 SSH_USERNAME=kali
 
@@ -215,59 +247,85 @@ SSH_KEY=-----BEGIN OPENSSH PRIVATE KEY-----
 
 # ⚙ GitHub Workflow
 
-Save this file as
+Save the workflow as
 
 ```
 .github/workflows/deploy.yml
 ```
 
-The workflow performs:
+Workflow Steps
 
-1. Checkout Repository
-2. Connect via SSH
-3. Pull Latest Code
-4. Stop Existing Containers
-5. Rebuild Docker Image
-6. Start Containers
-7. Remove Old Images
+```text
+✔ Checkout Repository
+
+✔ SSH Login
+
+✔ Pull Latest Code
+
+✔ Stop Existing Containers
+
+✔ Build Docker Image
+
+✔ Start Containers
+
+✔ Remove Old Images
+```
 
 ---
 
-# 🚀 Deployment Pipeline
+# 🚀 CI/CD Pipeline
 
 ```mermaid
 %%{init:{
 "theme":"base",
 "themeVariables":{
-"primaryColor":"#7C3AED",
-"primaryTextColor":"white",
-"background":"white",
-"lineColor":"#7C3AED",
-"primaryBorderColor":"#7C3AED"
+"background":"#FFFFFF",
+"primaryColor":"#DDD6FE",
+"primaryBorderColor":"#C4B5FD",
+"textColor":"#6D28D9",
+"lineColor":"#C4B5FD"
 }}}%%
 
 graph TD
 
-A[Push Code]
+A["Push Code"]
 
--->B[GitHub]
+-->
 
-B-->C[GitHub Actions]
+B["GitHub Repository"]
 
-C-->D[SSH Login]
+-->
 
-D-->E[Git Pull]
+C["GitHub Actions"]
 
-E-->F[Docker Compose]
+-->
 
-F-->G[Restart Containers]
+D["SSH"]
 
-G-->H[Deployment Complete 🎉]
+-->
+
+E["Ubuntu Server"]
+
+-->
+
+F["Git Pull"]
+
+-->
+
+G["Docker Compose Build"]
+
+-->
+
+H["Restart Containers"]
+
+-->
+
+I["Deployment Successful 🎉"]
 ```
 
 ---
 
-# 🐳 Useful Docker Commands
+# 🐳 Docker Commands
 
 Start
 
@@ -287,7 +345,7 @@ Restart
 docker compose restart
 ```
 
-Logs
+View Logs
 
 ```bash
 docker compose logs -f
@@ -299,13 +357,13 @@ Running Containers
 docker ps
 ```
 
-Images
+Docker Images
 
 ```bash
 docker images
 ```
 
-Remove Unused Images
+Cleanup
 
 ```bash
 docker image prune -f
@@ -331,7 +389,11 @@ docker compose up -d --build
 
 # 🛠 Troubleshooting
 
-## Permission denied (publickey)
+## SSH Permission Denied
+
+```bash
+chmod 600 ~/.ssh/id_rsa
+```
 
 Ensure your public key exists in
 
@@ -351,15 +413,7 @@ newgrp docker
 
 ---
 
-## Check SSH Connection
-
-```bash
-ssh kali@YOUR_SERVER_IP
-```
-
----
-
-## Check Docker Status
+## Check Docker
 
 ```bash
 sudo systemctl status docker
@@ -367,7 +421,15 @@ sudo systemctl status docker
 
 ---
 
-## View Deployment Logs
+## Check SSH
+
+```bash
+ssh kali@YOUR_SERVER_IP
+```
+
+---
+
+## Deployment Logs
 
 ```bash
 docker compose logs -f
@@ -375,56 +437,86 @@ docker compose logs -f
 
 ---
 
-# 📊 Complete CI/CD Flow
+# 📊 Deployment Overview
 
 ```text
-Developer
-     │
-     │ git push
-     ▼
-GitHub Repository
-     │
-     ▼
-GitHub Actions
-     │
- SSH Authentication
-     │
-     ▼
-Ubuntu Server
-     │
-     ▼
-git pull
-     │
-     ▼
-Docker Compose Build
-     │
-     ▼
-Restart Containers
-     │
-     ▼
-Application Live 🚀
+            👨‍💻 Developer
+                  │
+            git push master
+                  │
+                  ▼
+       📁 GitHub Repository
+                  │
+                  ▼
+       ⚡ GitHub Actions
+                  │
+             SSH Login
+                  │
+                  ▼
+        🖥 Ubuntu Server
+                  │
+             git pull
+                  │
+                  ▼
+         Docker Compose
+                  │
+                  ▼
+      🚀 Application Live
 ```
 
 ---
 
-# 🧑‍💻 Author
+# 📌 Technologies
 
-**Your Name**
+| Technology | Purpose |
+|------------|---------|
+| Node.js | Backend Application |
+| Docker | Containerization |
+| Docker Compose | Multi-container Management |
+| GitHub Actions | CI/CD |
+| Ubuntu Server | Hosting |
+| Git | Version Control |
+| SSH | Secure Deployment |
 
-GitHub: https://github.com/your-username
+---
+
+# 🤝 Contributing
+
+Contributions are welcome!
+
+1. Fork this repository
+2. Create a new branch
+
+```bash
+git checkout -b feature-name
+```
+
+3. Commit your changes
+
+```bash
+git commit -m "Add feature"
+```
+
+4. Push
+
+```bash
+git push origin feature-name
+```
+
+5. Create a Pull Request
 
 ---
 
 # 📄 License
 
-Licensed under the MIT License.
+This project is licensed under the **MIT License**.
 
 ---
 
-<p align="center">
+<div align="center">
 
-Made with ❤️ using
+## 💜 Made with Node.js • Docker • GitHub Actions • Ubuntu
 
-GitHub Actions • Docker • Ubuntu • Node.js
+⭐ **If you found this project useful, consider giving it a star!** ⭐
 
-</p>
+</div>
