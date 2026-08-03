@@ -5,19 +5,19 @@
 
 <p align="center">
 
-<img src="https://img.shields.io/badge/Node.js-Deployment-DDD6FE?style=for-the-badge&labelColor=FFFFFF&color=DDD6FE&logo=node.js&logoColor=6D28D9"/>
+<img src="https://img.shields.io/badge/Node.js-Deployment-000000?style=for-the-badge&labelColor=FACC15&color=000000&logo=node.js&logoColor=FACC15"/>
 
-<img src="https://img.shields.io/badge/GitHub-Actions-DDD6FE?style=for-the-badge&labelColor=FFFFFF&color=DDD6FE&logo=githubactions&logoColor=6D28D9"/>
+<img src="https://img.shields.io/badge/GitHub-Actions-000000?style=for-the-badge&labelColor=FACC15&color=000000&logo=githubactions&logoColor=FACC15"/>
 
-<img src="https://img.shields.io/badge/Docker-DDD6FE?style=for-the-badge&labelColor=FFFFFF&color=DDD6FE&logo=docker&logoColor=6D28D9"/>
+<img src="https://img.shields.io/badge/Docker-000000?style=for-the-badge&labelColor=FACC15&color=000000&logo=docker&logoColor=FACC15"/>
 
-<img src="https://img.shields.io/badge/Ubuntu-DDD6FE?style=for-the-badge&labelColor=FFFFFF&color=DDD6FE&logo=ubuntu&logoColor=6D28D9"/>
+<img src="https://img.shields.io/badge/Ubuntu-000000?style=for-the-badge&labelColor=FACC15&color=000000&logo=ubuntu&logoColor=FACC15"/>
 
-<img src="https://img.shields.io/badge/License-MIT-DDD6FE?style=for-the-badge&labelColor=FFFFFF&color=DDD6FE"/>
+<img src="https://img.shields.io/badge/License-MIT-000000?style=for-the-badge&labelColor=FACC15&color=000000"/>
 
 </p>
 
-### 💜 Fully Automated CI/CD Pipeline with GitHub Actions
+### 💛 Fully Automated CI/CD Pipeline with GitHub Actions
 
 ---
 
@@ -55,48 +55,34 @@ Every push to the **master** branch automatically:
 %%{init:{
 "theme":"base",
 "themeVariables":{
-"background":"#FFFFFF",
-"primaryColor":"#DDD6FE",
-"secondaryColor":"#F5F3FF",
-"tertiaryColor":"#F8F7FF",
-"primaryBorderColor":"#C4B5FD",
-"lineColor":"#C4B5FD",
-"textColor":"#6D28D9",
-"primaryTextColor":"#6D28D9",
-"clusterBkg":"#FFFFFF",
-"clusterBorder":"#DDD6FE"
+"background":"#000000",
+"primaryColor":"#FACC15",
+"secondaryColor":"#FDE68A",
+"tertiaryColor":"#FEF9C3",
+"primaryBorderColor":"#EAB308",
+"lineColor":"#FACC15",
+"textColor":"#000000",
+"primaryTextColor":"#000000",
+"clusterBkg":"#111111",
+"clusterBorder":"#FACC15"
 }}}%%
 
 flowchart LR
 
 A["👨‍💻 Developer"]
-
 -->
-
 B["📁 GitHub Repository"]
-
 -->
-
 C["⚡ GitHub Actions"]
-
 -->
-
 D["🔐 SSH"]
-
 -->
-
 E["🖥 Ubuntu Server"]
-
 -->
-
 F["📥 Git Pull"]
-
 -->
-
 G["🐳 Docker Compose"]
-
 -->
-
 H["🚀 Live Application"]
 ```
 
@@ -132,7 +118,7 @@ Docker-->>Ubuntu: Application Running 🚀
 
 # 📁 Project Structure
 
-```
+```text
 project
 │
 ├── .github
@@ -207,7 +193,7 @@ git clone https://github.com/USERNAME/REPOSITORY.git .
 
 Open
 
-```
+```text
 Repository
 
 ↓
@@ -233,7 +219,7 @@ Create
 
 Example
 
-```
+```text
 SSH_HOST=192.168.1.100
 
 SSH_USERNAME=kali
@@ -249,7 +235,7 @@ SSH_KEY=-----BEGIN OPENSSH PRIVATE KEY-----
 
 Save the workflow as
 
-```
+```text
 .github/workflows/deploy.yml
 ```
 
@@ -279,47 +265,36 @@ Workflow Steps
 %%{init:{
 "theme":"base",
 "themeVariables":{
-"background":"#FFFFFF",
-"primaryColor":"#DDD6FE",
-"primaryBorderColor":"#C4B5FD",
-"textColor":"#6D28D9",
-"lineColor":"#C4B5FD"
+"background":"#000000",
+"primaryColor":"#FACC15",
+"secondaryColor":"#FDE68A",
+"tertiaryColor":"#FEF9C3",
+"primaryBorderColor":"#EAB308",
+"lineColor":"#FACC15",
+"textColor":"#000000",
+"primaryTextColor":"#000000",
+"clusterBkg":"#111111",
+"clusterBorder":"#FACC15"
 }}}%%
 
 graph TD
 
 A["Push Code"]
-
 -->
-
 B["GitHub Repository"]
-
 -->
-
 C["GitHub Actions"]
-
 -->
-
 D["SSH"]
-
 -->
-
 E["Ubuntu Server"]
-
 -->
-
 F["Git Pull"]
-
 -->
-
 G["Docker Compose Build"]
-
 -->
-
 H["Restart Containers"]
-
 -->
-
 I["Deployment Successful 🎉"]
 ```
 
@@ -458,7 +433,7 @@ docker compose logs -f
              git pull
                   │
                   ▼
-         Docker Compose
+         🐳 Docker Compose
                   │
                   ▼
       🚀 Application Live
@@ -485,6 +460,7 @@ docker compose logs -f
 Contributions are welcome!
 
 1. Fork this repository
+
 2. Create a new branch
 
 ```bash
@@ -497,7 +473,7 @@ git checkout -b feature-name
 git commit -m "Add feature"
 ```
 
-4. Push
+4. Push your branch
 
 ```bash
 git push origin feature-name
@@ -515,7 +491,7 @@ This project is licensed under the **MIT License**.
 
 <div align="center">
 
-## 💜 Made with Node.js • Docker • GitHub Actions • Ubuntu
+## 💛 Made with Node.js • Docker • GitHub Actions • Ubuntu
 
 ⭐ **If you found this project useful, consider giving it a star!** ⭐
 
